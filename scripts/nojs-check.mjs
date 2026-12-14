@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core';
+import fs from 'node:fs';
+fs.mkdirSync('preview/responsive', { recursive: true });
+const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+const page = await context.newPage();
+await page.goto('http://127.0.0.1:4173/index.html', { waitUntil: 'networkidle' });
+await page.waitForTimeout(1600);
+console.log('lede visible (locator):', await page.locator('.hero__lede').isVisible());
+console.log('fallback visible:', await page.locator('.lemon-fallback').isVisible());
+console.log('first reveal opacity? screenshot only');
+await page.screenshot({ path: 'preview/responsive/nojs-hero-1440.png' });
+await browser.close();
