@@ -48,6 +48,15 @@ node scripts/axe-check.mjs            # WCAG axe
 node scripts/edge-check.mjs           # reduced-motion / 菜单链接
 node scripts/nojs-check.mjs           # 无 JS 首屏
 node scripts/sanity-check.mjs          # 重复 id、ARIA 引用、alt、锚点
+node scripts/live-check.mjs            # 线上 GitHub Pages 验证
 ~~~
 
 脚本里的 Chrome 路径是当前 macOS 环境的 Chrome.app 路径；换机器时改 <code>CHROME</code> / <code>executablePath</code> 即可。
+
+## GitHub Pages 发布
+
+- 仓库：<https://github.com/SylviaBio/costa-limone>
+- 在线地址：<https://sylviabio.github.io/costa-limone/>
+- 发布来源：main 分支根目录，legacy Pages build（无 Jekyll，靠 .nojekyll 保留全部静态文件）。
+- 发布后已用 curl 验证 HTML、字体、hero 图与 app.js 返回 200；用 Playwright 打开线上页确认标题、字体、WebGL 柠檬、无 console error。
+- 再次线上验证可运行 `node scripts/live-check.mjs`。

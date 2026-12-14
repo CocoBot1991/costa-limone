@@ -1,6 +1,7 @@
 # Costa Limone · 阿马尔菲海岸夏日旅行手帖
 
 在线地址：https://sylviabio.github.io/costa-limone/
+仓库：https://github.com/SylviaBio/costa-limone
 
 ![Costa Limone 首屏](preview/desktop-hero.png)
 
